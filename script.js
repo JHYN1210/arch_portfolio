@@ -746,9 +746,91 @@ function updateModeBadge() {
     }
 }
 
+// --- 3-B. First-Person Spatial Perspective Viewer ---
+const perspectiveData = {
+    front: {
+        badge: "VIEW 01 · 정면 투시도",
+        tag: "PERSPECTIVE 01",
+        title: "A. 정면 투시도 : 계단식 광장과 화합의 스킨",
+        desc: "전면 대로와 맞닿은 대지 단차를 활용해 지그재그 경사 보행로와 계단식 광장을 조성하고, 상부 목재 루버 파사드(화합의 스킨)가 어긋난 두 세대의 매스를 하나로 감싸 안는 모습을 1인칭 시선에서 보여줍니다.",
+        image: "images/perspective_front.png"
+    },
+    garden: {
+        badge: "VIEW 02 · 공개공지 정원",
+        tag: "PERSPECTIVE 02",
+        title: "B. 공개공지 정원 : 시니어와 학생이 머무는 1층 휴식 마당",
+        desc: "대지 레벨과 단차판을 두어 도로의 소음으로부터 영역을 분리한 외부 휴식 공간입니다. 풍부한 식재와 벤치가 어우러져 지역 주민과 학생들이 자연스럽게 마주치고 쉬어갈 수 있습니다.",
+        image: "images/perspective_garden.png"
+    },
+    rooftop: {
+        badge: "VIEW 03 · 옥상정원",
+        tag: "PERSPECTIVE 03",
+        title: "C. 옥상정원 : 도심을 조망하는 열린 커뮤니티 가든",
+        desc: "어긋난 매스 상부에 형성된 옥상정원은 야외 테라스와 연결되어 개방감을 극대화합니다. 세대 간 멘토링과 소규모 모임, 휴식이 동시에 일어나는 치유(#2. REST) 공간입니다.",
+        image: "images/perspective_rooftop.png"
+    }
+};
+
+function selectPerspective(key, btnEl) {
+    const data = perspectiveData[key];
+    if (!data) return;
+
+    document.querySelectorAll('.part-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) {
+        btnEl.classList.add('active');
+    } else {
+        const defaultBtn = document.querySelector(`.part-btn[onclick*="'${key}'"]`);
+        if (defaultBtn) defaultBtn.classList.add('active');
+    }
+
+    const imgEl = document.getElementById('perspective-img');
+    const badgeEl = document.getElementById('perspective-badge');
+    const hintEl = document.getElementById('perspective-file-hint');
+    const tagEl = document.getElementById('anno-tag');
+    const titleEl = document.getElementById('anno-title');
+    const descEl = document.getElementById('anno-desc');
+
+    if (hintEl) hintEl.style.display = 'none';
+    if (imgEl) {
+        imgEl.dataset.fallbackUsed = '';
+        imgEl.src = data.image;
+        imgEl.alt = data.title;
+    }
+    if (badgeEl) badgeEl.innerText = data.badge;
+    if (tagEl) tagEl.innerText = data.tag;
+    if (titleEl) titleEl.innerText = data.title;
+    if (descEl) descEl.innerText = data.desc;
+}
+
+function handlePerspectiveImgError(imgEl) {
+    if (imgEl.dataset.fallbackUsed === 'true') return;
+    imgEl.dataset.fallbackUsed = 'true';
+    imgEl.src = 'images/bridge_of_time_main.jpg';
+    const hintEl = document.getElementById('perspective-file-hint');
+    if (hintEl) hintEl.style.display = 'inline-block';
+}
+
+function handlePerspectiveUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const imgEl = document.getElementById('perspective-img');
+        const hintEl = document.getElementById('perspective-file-hint');
+        const badgeEl = document.getElementById('perspective-badge');
+        if (imgEl) {
+            imgEl.dataset.fallbackUsed = 'true';
+            imgEl.src = e.target.result;
+        }
+        if (hintEl) hintEl.style.display = 'none';
+        if (badgeEl) badgeEl.innerText = `미리보기 · ${file.name}`;
+    };
+    reader.readAsDataURL(file);
+}
+
 // Init everything once DOM is ready
 window.addEventListener('DOMContentLoaded', () => {
-    initThreeViewer();
+    selectPerspective('front');
     switchBriefing('concept');
     updateModeBadge();
 });

@@ -28,7 +28,7 @@
             <a href="curriculum.html" style="color: var(--accent); font-weight: 700;">📖 수업로드맵</a>
             <a href="#about">About us</a>
             <a href="#projects">Projects</a>
-            <a href="#viewer-section">3D Massing</a>
+            <a href="#viewer-section">Perspectives</a>
             <a href="#design-rationale">Design Rationale</a>
             <a href="#contact" class="btn-nav">Contact</a>
         </nav>
@@ -101,49 +101,43 @@
             </div>
         </section>
 
-        <!-- 3D Massing & Design Inspection Section -->
+        <!-- First-Person Spatial Perspectives Section -->
         <section class="viewer-section" id="viewer-section">
             <div class="section-header center">
-                <span class="badge-blue">3D Interactive Spatial Study</span>
-                <h2 class="section-title">Interactive 3D Architectural Mass & Concept</h2>
-                <p class="section-sub">부재와 영역을 클릭하거나 모드를 전환하여 형태 생성 원리와 공간 조닝(Zoning)을 직접 검토할 수 있습니다.</p>
+                <span class="badge-blue">First-Person Spatial Perspectives</span>
+                <h2 class="section-title">Key Space Perspectives &amp; Experience</h2>
+                <p class="section-sub">중점적으로 설계한 주요 공간 버튼을 클릭하여 1인칭 투시도와 공간 설계 의도를 자세히 살펴볼 수 있습니다.</p>
             </div>
 
             <div class="viewer-container">
-                <div id="three-canvas-wrap"></div>
+                <div id="perspective-viewer-wrap" class="perspective-wrap">
+                    <img id="perspective-img" src="images/perspective_front.png" alt="1인칭 공간 투시도" onerror="handlePerspectiveImgError(this)">
+                    <div class="perspective-caption-overlay">
+                        <span id="perspective-badge" class="p-badge">VIEW 01</span>
+                        <span id="perspective-file-hint" class="p-hint" style="display:none;">기본 이미지 표시 중 (images/ 폴더에 투시도 추가 시 자동 반영)</span>
+                    </div>
+                </div>
                 <div class="viewer-controls">
                     <div>
-                        <p class="control-title">SPATIAL ZONING & VIEW</p>
+                        <p class="control-title">KEY SPATIAL PERSPECTIVES</p>
                         <div class="control-panel">
-                            <button class="v-btn active" id="btn-mode-wire">Wireframe / Clay 모드</button>
-                            <button class="v-btn" id="btn-mode-rotate">Auto Rotate ON</button>
-                            <button class="v-btn" id="btn-mode-reset">Reset View</button>
-                            <!-- GLTF/GLB Upload -->
-                            <label class="v-btn upload-btn" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between;">
-                                <span>📁 내 3D 모델 업로드 (.glb/.gltf)</span>
-                                <input type="file" id="gltf-file-input" accept=".glb,.gltf" style="display: none;" onchange="handleModelUpload(event)">
-                            </label>
-                            <div class="model-guide-notice">
-                                <span class="guide-badge">💡 3D 모델 최적화 권장사항</span>
-                                <p>• <strong>권장 용량:</strong> 빠른 웹 로딩을 위해 <strong>개당 5MB ~ 25MB 이하</strong> 권장</p>
-                                <p>• <strong>배포 경로:</strong> <code>models/building.glb</code>에 넣으면 자동 로드</p>
-                                <p>• <strong>지원 포맷:</strong> .glb(단일 바이너리 권장), .gltf</p>
-                            </div>
+                            <button class="v-btn part-btn active" onclick="selectPerspective('front', this)">🏛️ A. 정면 투시도 (계단식 광장)</button>
+                            <button class="v-btn part-btn" onclick="selectPerspective('garden', this)">🌿 B. 공개공지 정원 (1층 휴식)</button>
+                            <button class="v-btn part-btn" onclick="selectPerspective('rooftop', this)">🌳 C. 옥상정원 (야외 커뮤니티)</button>
                         </div>
 
-                        <p class="control-title" style="margin-top: 1.5rem;">EXPLORE KEY ELEMENTS</p>
-                        <div class="control-panel">
-                            <button class="v-btn part-btn" onclick="highlightPart('podium')">🏛️ 기단부 (Public Podium)</button>
-                            <button class="v-btn part-btn" onclick="highlightPart('tower')">🏢 캔틸레버 매스 (Cantilever)</button>
-                            <button class="v-btn part-btn" onclick="highlightPart('atrium')">✨ 유리 아트리움 (Light Void)</button>
-                            <button class="v-btn part-btn" onclick="highlightPart('roof')">☁️ 플로팅 캐노피 (Floating Roof)</button>
+                        <div class="control-panel" style="margin-top: 1rem;">
+                            <label class="v-btn upload-btn" style="cursor: pointer; display: flex; align-items: center; justify-content: space-between;">
+                                <span>🖼️ 내 투시도 이미지 미리보기 (.jpg/.png)</span>
+                                <input type="file" id="perspective-file-input" accept="image/*" style="display: none;" onchange="handlePerspectiveUpload(event)">
+                            </label>
                         </div>
                     </div>
 
                     <div class="mass-annotation-box" id="mass-annotation">
-                        <span class="anno-tag">DESIGN ELEMENT</span>
-                        <h4 id="anno-title">전체 매스 (Overall Massing)</h4>
-                        <p id="anno-desc">포디움과 타워, 유리 보이드의 중첩을 통해 도심 공공성과 내부 프로그램의 프라이버시를 동시에 확보한 입체 배치 계획입니다.</p>
+                        <span class="anno-tag" id="anno-tag">PERSPECTIVE 01</span>
+                        <h4 id="anno-title">A. 정면 투시도 : 계단식 광장과 화합의 스킨</h4>
+                        <p id="anno-desc">전면 대로와 맞닿은 대지 단차를 활용해 지그재그 경사 보행로와 계단식 광장을 조성하고, 상부 목재 루버 파사드(화합의 스킨)가 어긋난 두 세대의 매스를 하나로 감싸 안는 모습을 1인칭 시선에서 보여줍니다.</p>
                     </div>
 
                     <div class="viewer-specs">
