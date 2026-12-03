@@ -260,14 +260,17 @@ main {
 .stat-num {
     display: block;
     font-family: var(--font-heading);
-    font-size: 2.2rem;
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--accent);
+    margin-bottom: 0.35rem;
 }
 
 .stat-label {
+    display: block;
     font-size: 0.85rem;
     color: var(--text-secondary);
+    line-height: 1.5;
 }
 
 /* Projects Section */
