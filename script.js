@@ -18,7 +18,7 @@ const projectsData = [
         ],
         panelPdf: "images/panel_bridge_of_time.pdf",
         images: [
-            "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80"
+            "images/bridge_of_time_main.jpg"
         ]
     }
 ];
@@ -64,7 +64,7 @@ function openProjectModal(id) {
         </div>` : ''}
 
         <div style="display: flex; flex-direction: column; gap: 1.2rem;">
-            <h4 style="margin-bottom: 0.2rem; color: var(--accent);">참고 이미지</h4>
+            <h4 style="margin-bottom: 0.2rem; color: var(--accent);">메인 조감도</h4>
             ${project.images.map(img => `<img src="${img}" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" loading="lazy">`).join('')}
         </div>
         

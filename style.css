@@ -314,7 +314,8 @@ main {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 480px));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 640px));
+    justify-content: center;
     gap: 2rem;
 }
 
@@ -334,9 +335,9 @@ main {
 
 .project-thumb {
     position: relative;
-    height: 240px;
+    height: 320px;
     overflow: hidden;
-    background: #000;
+    background: var(--surface);
 }
 
 .project-thumb img {
