@@ -2,16 +2,23 @@
 const projectsData = [
     {
         id: 1,
-        title: "시간의 다리 (BRIDGE OF TIME)",
+        title: "시간의 다리 (BRIDGE OF TIME) : 다름을 잇는 공간",
         category: "cultural",
-        year: "2026 Studio Project",
+        year: "2026 Architectural Design Studio",
         location: "경기도 성남시 분당구 정자동 218",
-        area: "대지면적 1,800.1 ㎡",
-        structure: "철근콘크리트 구조 + 강구조 브릿지 시스템",
-        concept: "세대 차이로 인해 단절된 각 세대들이 자연스럽게 마주치고 교류할 수 있도록 건축적 언어로 화합의 장을 구현한 프로젝트입니다. 단절을 잇는 '다리(Bridge)'의 매개 공간과 입체적인 동선을 통해 세대 간 소통과 공존의 메시지를 담아냈습니다.",
+        area: "대지면적 1,800.1 ㎡ (지하 1층 ~ 지상 4층, 옥상정원)",
+        structure: "철근콘크리트 구조 + 브릿지 연결 코어 + 수직 목재 루버(화합의 스킨)",
+        concept: "과거(시니어)와 미래(학생)의 물리적·심리적 단절을 건축이라는 매개체로 해결하는 화합의 공간입니다. '차이를 마주하다(어긋난 매스) → 경계를 잇다(브릿지 코어와 연결 복도) → 상처를 덮다(화합의 스킨)'의 3단계 설계 개념을 바탕으로, 지그재그 경사 보행로와 계단식 광장, 공개공지 정원, 중앙 중정, 옥상정원을 통해 두 세대가 자연스럽게 마주하고 교류(Community, Healing, AI Learning, Mentoring)할 수 있도록 계획했습니다.",
+        programs: [
+            "LEVEL B1: 카페, 로비, 코어 (지하 주차 램프)",
+            "LEVEL 1: 카페, 클래스룸, 코어, 공개공지 정원 & 계단식 광장",
+            "LEVEL 2~3: 카페, 클래스룸, 코어 (어긋난 층고를 잇는 다리 복도)",
+            "LEVEL 4: 사무실, 코어",
+            "LEVEL RF: 옥상정원"
+        ],
+        panelPdf: "images/panel_bridge_of_time.pdf",
         images: [
-            "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
+            "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80"
         ]
     }
 ];
@@ -39,8 +46,25 @@ function openProjectModal(id) {
             <p style="color: var(--text-secondary); line-height: 1.8;">${project.concept}</p>
         </div>
 
+        ${project.programs ? `
+        <div style="margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 0.6rem; color: var(--accent);">층별 공간 프로그램 (Floor Plan)</h4>
+            <ul style="list-style: none; padding: 0; display: grid; gap: 0.45rem; color: var(--text-secondary); font-size: 0.9rem;">
+                ${project.programs.map(item => `<li>• ${item}</li>`).join('')}
+            </ul>
+        </div>` : ''}
+
+        ${project.panelPdf ? `
+        <div style="margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem;">
+                <h4 style="color: var(--accent); margin: 0;">전시용 판넬 원본 (600×900)</h4>
+                <a href="${project.panelPdf}" target="_blank" class="btn-secondary" style="padding: 0.4rem 0.9rem; font-size: 0.8rem; text-decoration: none;">📄 판넬 PDF 새 창으로 크게 보기 ↗</a>
+            </div>
+            <iframe src="${project.panelPdf}" style="width: 100%; height: 520px; border-radius: 8px; border: 1px solid var(--border); background: #fff;" title="BRIDGE OF TIME 전시 판넬"></iframe>
+        </div>` : ''}
+
         <div style="display: flex; flex-direction: column; gap: 1.2rem;">
-            <h4 style="margin-bottom: 0.2rem; color: var(--accent);">주요 렌더링 및 다이어그램</h4>
+            <h4 style="margin-bottom: 0.2rem; color: var(--accent);">참고 이미지</h4>
             ${project.images.map(img => `<img src="${img}" style="width: 100%; border-radius: 8px; border: 1px solid var(--border);" loading="lazy">`).join('')}
         </div>
         
@@ -370,38 +394,38 @@ function resetMassHighlight() {
 const briefingData = {
     concept: {
         tag: "FORM & SPATIAL CONCEPT",
-        title: "보이드(Void)와 자연광을 매개로 한 도심 속 비움의 미학",
+        title: "차이를 마주하고, 경계를 잇고, 상처를 덮는 〈시간의 다리〉",
         bullets: [
-            "밀도 높은 도심 속에서 채우기보다는 의도적으로 '비워낸 공간(침상형 중정)'을 중심축으로 설정했습니다.",
-            "천창(Top-light)을 타고 내려오는 자연광이 시간에 따라 벽면에 투영되어 전시의 일부가 되는 현상학적 공간을 의도했습니다.",
-            "인공조명을 최소화하고 계절과 날씨의 변화를 실내로 고스란히 끌어들여 사용자에게 사유의 순간을 제공합니다."
+            "서로 다른 부피와 어긋난 층고의 분절된 매스를 통해 교류 없이 고립된 시니어와 학생 세대의 간극을 드러냈습니다.",
+            "분절된 두 매스 사이에 코어와 연결 복도(물리적 다리)를 놓아 어긋난 층을 가로지르는 입체적 소통의 흐름을 만들었습니다.",
+            "파편화된 층들을 외부에서 감싸 안는 목재 루버 파사드는 상처를 덮는 붕대이자 포옹처럼 작용하는 '화합의 스킨'입니다."
         ]
     },
     urban: {
         tag: "URBAN & CIRCULATION",
-        title: "단절된 도시 인프라를 봉합하는 입체 공공 보행축",
+        title: "분당구 정자동의 두 세대를 엮는 계단식 광장과 지그재그 동선",
         bullets: [
-            "100년간 동서로 단절되었던 철도 부지 상부를 12m 레벨의 입체 트러스 브릿지로 직결했습니다.",
-            "단순 통로가 아닌 계단식 야외 도서관과 테라스 정원을 지그재그로 오르내리는 '경험적 연속 동선'을 구축했습니다.",
-            "주변 주거지와 상업지를 자연스럽게 묶어 시민 누구나 머무를 수 있는 입체 도시 공원으로 기능합니다."
+            "판교 AI·IT 거점 확장 및 분당중앙고(2027년 과학고 전환) 학생 유입과 기존 시니어 주거지가 교차하는 정자동 218번지에 위치합니다.",
+            "전면 대로(25~40m)와 이면 중·소로 교차점의 유리한 접근성을 바탕으로 주진입부와 서비스 동선을 명확히 분리했습니다.",
+            "대지 단차를 활용해 외부 공개공지 정원과 건물 영역을 구분하고, 지그재그 경사 보행로가 결합된 계단식 광장으로 단절된 레벨을 연결했습니다."
         ]
     },
     structure: {
-        tag: "STRUCTURE & SUSTAINABILITY",
-        title: "내후성 강판(Corten Steel)과 중목구조(Glulam)를 통한 지속가능성",
+        tag: "SPACE PROGRAM & MATERIAL",
+        title: "커뮤니티와 휴식이 공존하는 입체 프로그램 및 따뜻한 자연 재료",
         bullets: [
-            "시간이 지날수록 자연스럽게 산화 피막을 형성하여 별도의 도장 유지보수가 필요 없는 코르텐강을 주외장재로 채택했습니다.",
-            "주거 프로젝트에는 탄소 저감 효과가 뛰어난 중목구조(Glulam)와 삼나무 탄화목을 결합하여 친환경성을 극대화했습니다.",
-            "외피 단열 성능 강화 및 자연 환기용 아트리움 설계를 통해 연간 냉난방 부하를 약 18% 절감하도록 계획했습니다."
+            "지하 1층~지상 3층에 카페·로비·클래스룸을 배치해 AI 학습·멘토링·일상 교류가 일어나고, 4층 사무실과 옥상정원(RF)으로 이어집니다.",
+            "공개공지 정원, 중앙 중정, 야외 테라스, 옥상정원으로 구성된 '#2. REST' 공간이 도심 속 치유와 머무름을 제공합니다.",
+            "따뜻한 목재 루버와 풍부한 조경 식재를 결합해 세대 간 경계심을 낮추는 부드럽고 포용적인 건축 분위기를 완성했습니다."
         ]
     },
     computational: {
-        tag: "COMPUTATIONAL PROCESS & TECH",
-        title: "알고리즘 기반 일조 분석 및 파라메트릭 매스 최적화",
+        tag: "MASS PROCESS (6 STEPS)",
+        title: "대지 설정부터 화합의 스킨 완성까지 6단계 매스 진화 프로세스",
         bullets: [
-            "Rhino & Grasshopper 환경에서 주변 건물 그림자 간섭 데이터를 분석해 일조량이 가장 풍부한 각도로 매스를 분절했습니다.",
-            "Ladybug 플러그인을 활용한 일사량 시뮬레이션을 통해 계절별 직사광을 효과적으로 차폐하는 루버 핀(Louver Fin) 간격을 산출했습니다.",
-            "Blender 및 Three.js WebGL 파이프라인을 구축하여 3D 형태 스터디를 웹 브라우저에서 실시간으로 검토할 수 있도록 구현했습니다."
+            "01. 대지 및 기단부 설정 → 02. '차이를 마주하다'(매스 분절) → 03. 매스의 돌출과 후퇴로 외부 테라스 및 중정 확보",
+            "04. '경계를 잇다'(코어 및 브릿지 연결) → 05. '상처를 덮다'(파사드 루버 스킨 적용) → 06. 최종 재료 및 옥상·공개공지 조경 완성",
+            "WebGL 3D 뷰어와 AI 도슨트를 통해 판넬의 설계 의도와 공간 구성을 입체적으로 탐색할 수 있습니다."
         ]
     }
 };
@@ -434,20 +458,20 @@ let userGeminiApiKey = localStorage.getItem('archi_gemini_key') || '';
 // 5-1. 시나리오 룰베이스 답변 데이터베이스 (옵션 B: 키 없이 100% 동작)
 const scenarioResponses = [
     {
-        keywords: ["시간의 다리", "bridge", "컨셉", "세대", "화합", "단절", "의도"],
-        answer: "<strong>시간의 다리(BRIDGE OF TIME)</strong>는 세대 차이로 인해 단절된 세대들을 건축적 언어로 화합시키겠다는 메시지를 담은 작품입니다. 서로 다른 세대의 동선이 교차하고 머무는 매개 공간(다리)을 중심으로 자연스러운 소통과 공존이 일어나도록 설계했습니다."
+        keywords: ["시간의 다리", "bridge", "컨셉", "개념", "3단계", "스킨", "상처", "차이", "경계"],
+        answer: "<strong>시간의 다리(BRIDGE OF TIME)</strong>는 세대 단절을 치유하는 3단계 설계 개념을 담고 있습니다:<br>1) <strong>차이를 마주하다</strong>: 어긋난 층고와 부피로 두 세대의 간극 표현<br>2) <strong>경계를 잇다</strong>: 코어와 브릿지 연결 복도로 입체적 소통 동선 형성<br>3) <strong>상처를 덮다</strong>: 외부 목재 루버 파사드('화합의 스킨')로 차이를 포용"
     },
     {
-        keywords: ["대지", "위치", "정자동", "성남", "분당", "면적", "규모", "1800"],
-        answer: "본 프로젝트의 대지는 <strong>경기도 성남시 분당구 정자동 218</strong>에 위치하며, 대지 면적은 <strong>1,800.1㎡</strong>입니다. 주변 도시 맥락과 보행 흐름을 대지 내부로 끌어들여 열린 커뮤니티 거점을 형성했습니다."
+        keywords: ["대지", "위치", "정자동", "성남", "분당", "맥락", "과학고", "시니어", "학생", "1800"],
+        answer: "대지는 <strong>경기도 성남시 분당구 정자동 218 (1,800.1㎡)</strong>에 위치합니다. 기존 시니어 주거지와 분당중앙고(2027년 과학고 전환)·판교 AI 거점 확장에 따른 학생 유입이 교차하는 곳으로, 도보 10분 내 버스정류장 6개소 및 전면 대로(25~40m)와 이면도로가 만나는 우수한 접근성을 지녔습니다."
     },
     {
-        keywords: ["캔틸레버", "구조", "트러스", "기단", "지탱", "버티", "역학", "3d"],
-        answer: "캔틸레버 타워는 하부 기단에서 4.5m 돌출되어 있습니다. 상부의 하중은 고장력 강재 트러스(Steel Truss)와 중심부 철근콘크리트 전단벽 코어가 일체화되어 지지하며, 돌출부 하부에는 시민들이 비를 피하거나 휴식할 수 있는 그늘진 필로티 진입 공간이 형성됩니다."
+        keywords: ["계단식", "광장", "프로그램", "층별", "공간", "중정", "옥상", "카페", "클래스룸"],
+        answer: "지그재그 경사 보행로가 결합된 <strong>계단식 광장</strong>으로 단절된 레벨을 연결하고, <strong>공개공지 정원·중앙 중정·야외 테라스·옥상정원</strong>의 휴식 공간을 두었습니다. 층별로는 B1(카페·로비), 1~3F(카페·클래스룸·브릿지 복도), 4F(사무실), RF(옥상정원)으로 구성되어 커뮤니티, 치유, AI 학습, 멘토링이 일어납니다."
     },
     {
-        keywords: ["작성자", "양지훈", "신구대", "연락처", "소개", "누구", "메일", "sns"],
-        answer: "이 포트폴리오는 <strong>신구대학교 건축학과 양지훈</strong> 학생의 작품 아카이브입니다. 대표작 '시간의 다리(BRIDGE OF TIME)'를 비롯해 다양한 공간 스터디와 3D 매싱 작업을 확인하실 수 있습니다."
+        keywords: ["작성자", "양지훈", "신구대", "연락처", "소개", "누구", "판넬"],
+        answer: "이 포트폴리오는 <strong>신구대학교 건축학과 양지훈</strong> 학생의 작품 아카이브입니다. 대표작 <strong>시간의 다리(BRIDGE OF TIME)</strong> 카드를 클릭하시면 600×900 전시 판넬 PDF 원본과 상세 설계 해설을 바로 확인하실 수 있습니다."
     }
 ];
 
