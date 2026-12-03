@@ -13,34 +13,6 @@ const projectsData = [
             "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
             "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80"
         ]
-    },
-    {
-        id: 2,
-        title: "Vertical Nexus : 수직 입체 보행로 및 복합 도서관",
-        category: "urban",
-        year: "2025.Spring (4학년 1학기)",
-        location: "서울시 용산구 철도차량기지 인근",
-        area: "대지면적 12,000 ㎡ / 연면적 15,300 ㎡",
-        structure: "강구조(Steel Truss) 트러스 브릿지 시스템",
-        concept: "100년 넘게 도심을 동서로 갈라놓았던 지상 철도망 상부를 입체 보행 브릿지로 연결하고, 브릿지 내부에 시민들을 위한 개방형 계단식 도서관을 통합했습니다. 단절된 주거지와 상업지를 잇는 인프라스트럭처이자 입체 공원 역할을 수행합니다.",
-        images: [
-            "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=1200&q=80"
-        ]
-    },
-    {
-        id: 3,
-        title: "Courtyard In-between : 사유의 중정 주택",
-        category: "residential",
-        year: "2024.Fall (3학년 2학기)",
-        location: "경기도 파주시 헤이리 예술마을",
-        area: "연면적 320 ㎡ / 지상 2층",
-        structure: "중목구조(Glulam) + 삼나무 탄화목 외벽",
-        concept: "할아버지, 부모, 손자 3세대가 함께 거주하되 독립적인 프라이버시를 유지하도록 ㄷ자형 매스 배치를 적용했습니다. 중심의 비워진 중정을 매개로 시선은 교차하지만 물리적 동선은 층별로 완충 공간을 거쳐 자연과 호흡하도록 계획했습니다.",
-        images: [
-            "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80"
-        ]
     }
 ];
 
@@ -56,7 +28,7 @@ function openProjectModal(id) {
             <h2 style="font-family: var(--font-heading); font-size: 2rem; margin: 0.4rem 0 1rem 0;">${project.title}</h2>
         </div>
 
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; background: rgba(0,0,0,0.3); padding: 1.2rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; background: rgba(139, 94, 60, 0.08); padding: 1.2rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
             <div><strong>대지위치:</strong> <span style="color: var(--text-secondary);">${project.location}</span></div>
             <div><strong>규모/면적:</strong> <span style="color: var(--text-secondary);">${project.area}</span></div>
             <div style="grid-column: span 2;"><strong>구조 및 재료:</strong> <span style="color: var(--text-secondary);">${project.structure}</span></div>
